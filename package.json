@@ -1,0 +1,59 @@
+{
+  "name": "deep-alert",
+  "version": "0.1.0",
+  "description": "Alertas y notificaciones animadas con sonido, sin dependencias. Animated alerts and toasts with sound.",
+  "keywords": [
+    "alert",
+    "toast",
+    "notification",
+    "modal",
+    "dialog",
+    "sweetalert",
+    "animation",
+    "sound",
+    "alerta",
+    "notificaciones",
+    "deepcode"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "DeepCode",
+    "url": "https://deepcode.com.mx"
+  },
+  "homepage": "https://deepcode.com.mx",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.cts",
+  "unpkg": "./dist/deep-alert.min.js",
+  "jsdelivr": "./dist/deep-alert.min.js",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./dist/*": "./dist/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && playwright test && tsc -p test",
+    "demo": "npm run build && npx --yes serve docs",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}

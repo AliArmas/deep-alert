@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>deep-alert</title>
+<meta name="claude:search" content="Demo interactiva de deep-alert, una librería JavaScript de notificaciones animadas con sonido, parecida a SweetAlert. Arriba se prueba la alerta central en cuatro estilos y cinco tipos; abajo, una caja de ritmos con 12 botones lanza toasts, diálogos, una isla y confeti, con su código. Incluye un creador de notificaciones y una guía de uso con React, Next.js, Vue, Angular, Svelte y HTML, opciones y métodos. Hecha por el equipo de DeepCode. Fondo coral con pads de colores.">
+<link rel="icon" href="logo-deepcode-simbolo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ff7452,#3b0f20);--ink:light-dark(#2a0b18,#ffeee6);--box:light-dark(#fff4ea,#230813);--line:light-dark(#2a0b1833,#ffeee633);--hot:#ffc93c;--da-font:Gabarito,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Gabarito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.05;margin:0;text-wrap:balance}h1{font-size:clamp(38px,6vw,52px)}h2{font-size:clamp(30px,4.4vw,40px)}p{margin:0;max-width:62ch}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+pre,code{font:500 14px/1.6 "JetBrains Mono",ui-monospace,monospace}pre{margin:0;overflow-x:auto}
+label{display:grid;gap:4px;font-size:15px}
+select,input[type=text]{width:100%;min-height:46px;padding:0 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--box);border:2px solid var(--line);border-radius:13px}
+input[type=range]{width:100%;height:46px;margin:0;accent-color:var(--ink)}
+.btn{font:inherit;font-weight:700;min-height:48px;padding:0 22px;border:0;border-radius:15px;background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.two{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+
+.box{background:var(--box);border-radius:34px;padding:clamp(12px,2.4vw,26px);box-shadow:inset 0 -8px 0 var(--line),0 26px 50px -22px #2a0b18aa}
+.lcd{background:#2a0b18;color:#ffe3d3;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px)}
+.lcd pre{padding:16px 18px;height:172px;overflow:auto}.lcd canvas{width:100%;height:172px;display:block;background:#1c0610}
+.pads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.pads button{font:inherit;font-weight:700;font-size:18px;line-height:1.1;text-align:left;min-height:92px;padding:12px 14px;border:0;border-radius:20px;background:var(--p);color:#2a0b18;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 -7px 0 #0000002e,inset 0 2px 0 #ffffff66;transition:translate .08s,box-shadow .08s;touch-action:manipulation}
+.pads button:active,.pads .hit{translate:0 4px;box-shadow:inset 0 -2px 0 #0000002e,inset 0 0 0 4px #fff9}
+.pads kbd{font:500 13px "JetBrains Mono",monospace;align-self:flex-end}
+.knobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(hover:none){.pads kbd{visibility:hidden}}
+@media(max-width:620px){.lcd{grid-template-columns:1fr}.lcd canvas{height:44px;order:-1}.lcd pre{height:150px}.pads{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.pads button{font-size:16px;min-height:80px;padding:10px 11px}.knobs{grid-template-columns:1fr 1fr}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="dc"><g fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><path d="M50 53H86a33 33 0 0 1 0 66H50M153 52H206M153 118H206M240 52H293M240 118H293M329 50H379a17 17 0 0 1 0 34H357M329 80V118M494 53H463a33 33 0 0 0 0 66H494M629 53H665a33 33 0 0 1 0 66H629M725 53H778M725 119H778"/><ellipse cx="565" cy="85" rx="37" ry="35"/><path stroke="#00a078" d="M153 85H195M240 85H281M725 86H766"/></g></g>
+<g id="ds"><g fill="none" stroke-width="21" stroke-linecap="round"><path stroke="currentColor" d="M42 14H62a49 49 0 0 1 0 98H42"/><path stroke="#00a078" d="M13 63H49"/></g></g></defs></svg>
+<main>
+<style>
+.top{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:end;justify-content:space-between;margin-bottom:22px}.top p{max-width:46ch}.gap{margin-bottom:20px}
+.dc{display:inline-flex;align-items:center;background:#0c1420;color:#fff;border-radius:14px;padding:0 18px;min-height:48px}.dc svg{height:20px;width:157px;display:block}
+.by{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:26px;font-weight:700}
+.hero{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);gap:28px;align-items:center}
+.stage{min-height:460px;border-radius:34px;padding:26px 18px;display:grid;place-items:center;background:radial-gradient(circle at 16% 20%,#ffc93c 0 15%,#0000 15.4%),radial-gradient(circle at 88% 82%,#5fd6b0 0 22%,#0000 22.4%),linear-gradient(155deg,#0000 62%,#c22f57 62.2%),#6d1638}
+.stage .da{color-scheme:inherit}
+.ctl{display:grid;gap:18px}.ctl h3{font-size:17px;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:0 16px;border:0;border-radius:14px;background:var(--box);color:var(--ink);cursor:pointer}
+.chips [aria-pressed=true]{background:var(--ink);color:var(--box)}
+.acode{background:#2a0b18;color:#ffe3d3;border-radius:20px;padding:18px;margin-top:22px;max-height:300px;overflow:auto}
+@media(max-width:680px){.hero{grid-template-columns:1fr}.stage{min-height:430px}}
+</style>
+<section class="band"><div class="in">
+  <div class="by"><a class="dc" href="https://deepcode.com.mx" aria-label="DeepCode"><svg viewBox="38 36 754 96" aria-hidden="true"><use href="#dc"/></svg></a><span>Hecho por el equipo de DeepCode</span></div>
+  <div class="top"><h1>deep-alert</h1><p>La alerta de siempre, pero viva: el aro entra girando, rebota, suena y puede cambiar sin cerrarse.</p></div>
+  <div class="hero">
+    <div class="stage" id="stage"></div>
+    <div class="ctl">
+      <div><h3>Estilo</h3><div class="chips" id="looks"></div></div>
+      <div><h3>Tipo</h3><div class="chips" id="types"></div></div>
+      <button class="btn" id="open">Abrir alerta con sonido</button>
+      <div><h3>Alertas que hacen más</h3><div class="chips" id="extras"></div></div>
+    </div>
+  </div>
+  <pre class="acode" id="acode" tabindex="0" aria-label="Código de la alerta"></pre>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2 class="gap">Toasts, isla y más</h2>
+  <div class="box">
+    <div class="lcd"><pre id="code" tabindex="0" aria-label="Código del último ejemplo"></pre><canvas id="wave" aria-hidden="true"></canvas></div>
+    <div class="pads" id="pads"></div>
+    <div class="knobs">
+      <label>Sonido<select id="k-sound"><option value="cristal">Cristal</option><option value="marimba">Marimba</option><option value="retro">Retro 8 bits</option><option value="suave">Suave</option><option value="">Sin sonido</option></select></label>
+      <label>Animación<select id="k-anim"><option value="spring">Resorte</option><option value="drop">Caída</option><option value="flip">Giro 3D</option><option value="jelly">Gelatina</option><option value="slide">Deslizar</option></select></label>
+      <label>Posición<select id="k-pos"><option value="top-right">Arriba derecha</option><option value="top-center">Arriba centro</option><option value="top-left">Arriba izquierda</option><option value="bottom-right">Abajo derecha</option><option value="bottom-center">Abajo centro</option><option value="bottom-left">Abajo izquierda</option></select></label>
+      <label>Volumen<input type="range" id="k-vol" min="0" max="100" value="60"></label>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.make{background:var(--hot);color:#2a0b18;--ink:#2a0b18;--box:#fff4d6;--line:#2a0b1855;--bg:#ffc93c;color-scheme:light}
+.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px 40px;margin-top:22px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}.wide{grid-column:1/-1}
+.out{background:#2a0b18;color:#ffe3d3;border-radius:22px;padding:20px;display:grid;align-content:start;min-height:220px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+</style>
+<section class="band make"><div class="in">
+  <h2>Arma la tuya</h2>
+  <div class="two-col">
+    <form class="form" id="form">
+      <label>Formato<select id="f-kind"><option value="toast">Toast</option><option value="alert">Diálogo</option><option value="island">Isla</option></select></label>
+      <label>Tipo<select id="f-type"><option value="success">Éxito</option><option value="error">Error</option><option value="warning">Aviso</option><option value="info">Información</option><option value="question">Pregunta</option></select></label>
+      <label class="wide">Título<input type="text" id="f-title" value="Pedido en camino" maxlength="80"></label>
+      <label class="wide">Texto<input type="text" id="f-text" value="Llega hoy antes de las 6 de la tarde" maxlength="160"></label>
+      <div class="row wide"><button class="btn">Lanzar</button><button class="btn two" type="button" id="copy-mine">Copiar código</button></div>
+    </form>
+    <div class="out"><pre id="mine" tabindex="0" aria-label="Código de tu notificación"></pre></div>
+  </div>
+</div></section>
+
+<style>
+.api{margin:26px 0 0;display:grid}.api div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:4px 28px;padding:13px 0;border-top:2px solid var(--line)}
+.api dt code{font-size:15px;overflow-wrap:anywhere}.api dd{margin:0}.api dt small{display:block;font-size:14px}.api dt small::before{content:"Por defecto: "}
+#usar h3{font-size:26px;font-weight:800;line-height:1.1;margin:52px 0 12px;scroll-margin-top:16px}#usar .chips{margin:14px 0 0}#usar .start{margin:14px 0}
+.jump{display:flex;gap:22px;overflow-x:auto;margin-top:14px}.jump a{flex:none;color:inherit;min-height:44px;display:inline-flex;align-items:center;font-weight:700}
+.note{margin-top:14px;font-size:16px}.file{font-size:15px;opacity:.8;margin-bottom:10px}
+.start{background:#2a0b18;color:#ffe3d3;border-radius:22px;padding:20px;margin:20px 0 14px}
+@media(max-width:620px){.api div{grid-template-columns:1fr}}
+</style>
+<section class="band" id="usar"><div class="in">
+  <h2>Úsala en tu proyecto</h2>
+  <div class="jump scroll"><a href="#instalar">Instalar</a><a href="#frameworks">Frameworks</a><a href="#respuesta">Leer la respuesta</a><a href="#datos">Pedir datos</a><a href="#opciones">Opciones</a><a href="#metodos">Métodos</a><a href="#colores">Colores</a><a href="#navegadores">Navegadores</a></div>
+
+  <h3 id="instalar">Instalar</h3>
+  <div class="chips" id="pm"></div>
+  <div class="start"><pre id="pmcode" tabindex="0"></pre></div>
+  <div class="row"><button class="btn" id="copy-pm">Copiar</button><button class="btn two" id="copy-lib">Copiar deep-alert.js completo</button></div>
+  <p class="note">Los estilos ya vienen incluidos: no hay que importar ningún CSS.</p>
+
+  <h3 id="frameworks">En tu framework</h3>
+  <p>Se usa igual en todos: importas y llamas. No necesita proveedores, módulos ni componentes extra.</p>
+  <div class="chips" id="fw"></div>
+  <div class="start"><p class="file" id="fwfile"></p><pre id="fwcode" tabindex="0"></pre></div>
+  <div class="row"><button class="btn" id="copy-fw">Copiar ejemplo</button><button class="btn two" id="try-fw">Probar</button></div>
+  <p class="note" id="fwnote"></p>
+
+  <h3 id="respuesta">Leer la respuesta</h3>
+  <p><code>alert()</code> devuelve una promesa. Cuando la ventana se cierra recibes <code>ok</code>, <code>value</code> (lo que se escribió) y <code>reason</code>:</p>
+  <dl class="api"><div><dt><code>'confirm'</code></dt><dd>Tocó el botón principal. Es el único caso donde <code>ok</code> es <code>true</code>.</dd></div><div><dt><code>'deny'</code></dt><dd>Tocó el botón de <code>denyText</code>.</dd></div><div><dt><code>'cancel'</code></dt><dd>Tocó el botón de <code>cancelText</code>.</dd></div><div><dt><code>'dismiss'</code></dt><dd>Presionó Escape o tocó fuera de la ventana.</dd></div><div><dt><code>'timer'</code></dt><dd>Se acabó el tiempo de <code>timer</code>.</dd></div></dl>
+
+  <h3 id="datos">Pedir datos</h3>
+  <p>Con <code>input</code> agregas un campo y con <code>validate</code> lo revisas antes de cerrar. Toca un tipo para probarlo:</p>
+  <div class="chips" id="inputs"></div>
+  <div class="start"><pre id="incode" tabindex="0"></pre></div>
+
+  <h3 id="opciones">Opciones de la alerta</h3>
+  <dl class="api"><div><dt><code>type</code><small>'info'</small></dt><dd><code>success</code>, <code>error</code>, <code>warning</code>, <code>info</code>, <code>question</code> o <code>loading</code>. Define icono, color y sonido.</dd></div><div><dt><code>title, text</code></dt><dd>Título y mensaje. Siempre se muestran como texto, nunca como HTML.</dd></div><div><dt><code>look</code><small>'classic'</small></dt><dd><code>classic</code>, <code>solid</code>, <code>cover</code> o <code>glass</code>.</dd></div><div><dt><code>confirmText</code><small>'Aceptar'</small></dt><dd>Texto del botón principal.</dd></div><div><dt><code>cancelText, denyText</code><small>no aparecen</small></dt><dd>Al escribirlos se agrega cada botón.</dd></div><div><dt><code>input</code><small>false</small></dt><dd><code>true</code> o las propiedades del campo: <code>{ type, placeholder, value }</code>.</dd></div><div><dt><code>validate</code></dt><dd>Función que devuelve el mensaje de error, o vacío si está bien.</dd></div><div><dt><code>onConfirm</code></dt><dd>Función async. Muestra carga en el botón; si devuelve otra alerta, la ventana se convierte en ella; si lanza un error, lo muestra.</dd></div><div><dt><code>hold</code><small>false</small></dt><dd>Hay que mantener presionado: <code>true</code> (1200 ms) o tus milisegundos.</dd></div><div><dt><code>timer</code></dt><dd>Milisegundos para cerrarse sola.</dd></div><div><dt><code>confetti</code><small>false</small></dt><dd>Lanza confeti al abrir.</dd></div><div><dt><code>dismissible</code><small>true</small></dt><dd>Con <code>false</code> no se cierra con Escape ni tocando fuera.</dd></div><div><dt><code>anim, sound</code><small>los globales</small></dt><dd>Cambian la entrada o el sonido solo en esta alerta.</dd></div><div><dt><code>mount</code></dt><dd>Un elemento de tu página donde dibujarla, sin ventana encima.</dd></div></dl>
+
+  <h3>Opciones de los toasts</h3>
+  <dl class="api"><div><dt><code>duration</code><small>4500</small></dt><dd>Milisegundos visible. Con <code>0</code> se queda hasta cerrarlo.</dd></div><div><dt><code>position</code><small>'top-right'</small></dt><dd><code>top</code> o <code>bottom</code>, con <code>left</code>, <code>center</code> o <code>right</code>.</dd></div><div><dt><code>action</code></dt><dd>Botón propio: <code>{ label, onClick }</code>.</dd></div><div><dt><code>onClose</code></dt><dd>Se ejecuta al cerrarse y recibe el motivo.</dd></div></dl>
+
+  <h3>Opciones para todo el proyecto</h3>
+  <p>Llama a <code>config()</code> una vez, al arrancar tu aplicación.</p>
+  <div class="start"><pre tabindex="0">DeepAlert.config({
+  look: 'classic',
+  anim: 'spring',          // spring, drop, flip, jelly, slide
+  sound: 'cristal',        // cristal, marimba, retro, suave, false
+  volume: 0.6,             // de 0 a 1
+  position: 'top-right',
+  duration: 4500,
+  max: 5,                  // toasts visibles a la vez
+  lang: 'es',              // es, en
+  text: { ok: 'Entendido' }
+});</pre></div>
+
+  <h3 id="metodos">Métodos</h3>
+  <dl class="api">
+    <div><dt><code>success · error · warning · info</code></dt><dd>Toast rápido. Se pausa al pasar el cursor y se descarta arrastrando.</dd></div>
+    <div><dt><code>toast({ action, duration, onClose })</code></dt><dd>Toast con botón propio. Devuelve <code>update()</code> y <code>close()</code>.</dd></div>
+    <div><dt><code>promise(promesa, { loading, success, error })</code></dt><dd>La misma notificación pasa de cargando a éxito o error.</dd></div>
+    <div><dt><code>progress(título)</code></dt><dd>Barra medible con <code>set(40)</code>, <code>done()</code> y <code>fail()</code>.</dd></div>
+    <div><dt><code>alert({ look, type, title, text })</code></dt><dd>Alerta al centro. Con <code>await</code> obtienes <code>{ ok, value, reason }</code>. Estilos: <code>classic</code>, <code>solid</code>, <code>cover</code> y <code>glass</code>.</dd></div>
+    <div><dt><code>alert({ onConfirm, denyText, timer, input, validate, hold, confetti })</code></dt><dd>Extras de la alerta. <code>onConfirm</code> muestra la carga en el botón y convierte la misma ventana en el resultado.</dd></div>
+    <div><dt><code>steps([alerta, alerta…])</code></dt><dd>Varios pasos en una sola ventana. Devuelve <code>{ ok, values }</code>.</dd></div>
+    <div><dt><code>island(título, { text, type })</code></dt><dd>Cápsula superior que cambia de forma con cada mensaje.</dd></div>
+    <div><dt><code>confetti({ count, colors })</code></dt><dd>Confeti solo, cuando quieras, con tu cantidad y tus colores.</dd></div>
+    <div><dt><code>play(tono, sonido)</code></dt><dd>Reproduce un sonido sin mostrar nada, por ejemplo <code>play('success')</code>.</dd></div>
+    <div><dt><code>closeAll()</code></dt><dd>Cierra todos los toasts.</dd></div>
+  </dl>
+
+  <h3 id="colores">Con los colores de tu marca</h3>
+  <div class="start"><pre tabindex="0">.da {
+  --da-success: #00a86b;
+  --da-error: #d92d4a;
+  --da-warning: #ef8a00;
+  --da-info: #2476ee;
+  --da-bg: #ffffff;
+  --da-ink: #1c1620;
+  --da-radius: 16px;       /* bordes de los toasts */
+  --da-font: 'Tu fuente', sans-serif;
+}</pre></div>
+  <p class="note">El modo oscuro sigue el <code>color-scheme</code> de tu página.</p>
+
+  <h3 id="navegadores">Navegadores</h3>
+  <p>Pensada para Chrome y Edge 123, Firefox 120 y Safari 17.5, o versiones más nuevas. El navegador solo permite sonido después de que la persona toca la página.</p>
+</div></section>
+</main>
+<style>
+footer{background:#0c1420;color:#fff}footer .in{display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center;justify-content:space-between}
+footer .who{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}footer .who svg{height:26px;width:204px;display:block}footer a{color:#fff;min-height:44px;display:inline-flex;align-items:center}
+</style>
+<footer class="band"><div class="in"><div class="who"><a href="https://deepcode.com.mx" aria-label="DeepCode"><svg viewBox="38 36 754 96" aria-hidden="true"><use href="#dc"/></svg></a><span>deep-alert fue creado por el equipo de DeepCode</span></div><a href="https://deepcode.com.mx">deepcode.com.mx</a></div></footer>
+
+<script src="deep-alert.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+const PADS = [
+['Éxito', '1', '#5fd68b', () => DeepAlert.success('Cambios guardados', {
+  text: 'Tu perfil ya está actualizado'
+})],
+['Error', '2', '#ff8398', () => DeepAlert.error('No se pudo pagar', {
+  text: 'Revisa los datos de la tarjeta'
+})],
+['Aviso', '3', '#ffb84d', () => DeepAlert.warning('Queda poco espacio', {
+  text: 'Usaste 9.2 de 10 GB'
+})],
+['Info', '4', '#7db4ff', () => DeepAlert.info('Nueva versión', {
+  text: 'Recarga para verla'
+})],
+['Deshacer', 'q', '#7db4ff', () => DeepAlert.toast({
+  type: 'info',
+  title: 'Correo archivado',
+  action: {
+    label: 'Deshacer',
+    onClick: () => DeepAlert.success('Correo restaurado')
+  }
+})],
+['Promesa', 'w', '#c9a4ff', () => DeepAlert.promise(wait(2200), {
+  loading: 'Subiendo foto…',
+  success: 'Foto publicada',
+  error: 'No se pudo subir'
+})],
+['Progreso', 'e', '#c9a4ff', async () => {
+  const p = DeepAlert.progress('Exportando video');
+  for (let n = 0; n <= 100; n += 5) {
+    p.set(n);
+    await wait(110);
+  }
+  p.done('Video listo');
+}],
+['Isla', 'r', '#f3b6d8', async () => {
+  DeepAlert.island('Conectando…', { type: 'loading' });
+  await wait(1500);
+  DeepAlert.island('Audífonos conectados', {
+    type: 'success',
+    text: 'Batería al 84%',
+    duration: 3000
+  });
+}],
+['Confirmar', 'a', '#ffb84d', async () => {
+  const { ok } = await DeepAlert.alert({
+    type: 'question',
+    title: '¿Publicar el artículo?',
+    text: 'Lo verán todos tus seguidores',
+    confirmText: 'Publicar',
+    cancelText: 'Todavía no'
+  });
+  if (ok) DeepAlert.success('Artículo publicado');
+}],
+['Mantén para borrar', 's', '#ff8398', async () => {
+  const { ok } = await DeepAlert.alert({
+    type: 'error',
+    title: '¿Borrar el proyecto?',
+    text: 'Esta acción no se puede deshacer',
+    confirmText: 'Mantén presionado',
+    cancelText: 'Cancelar',
+    hold: 1200
+  });
+  if (ok) DeepAlert.success('Proyecto borrado');
+}],
+['Pedir dato', 'd', '#f3b6d8', async () => {
+  const { ok, value } = await DeepAlert.alert({
+    type: 'question',
+    title: '¿Cómo te llamas?',
+    input: { placeholder: 'Tu nombre' },
+    validate: v => v.trim() ? '' : 'Escribe tu nombre',
+    confirmText: 'Continuar',
+    cancelText: 'Cancelar'
+  });
+  if (ok) DeepAlert.success('Hola, ' + value);
+}],
+['Celebrar', 'f', '#5fd68b', () => DeepAlert.alert({
+  type: 'success',
+  title: '¡Meta cumplida!',
+  text: 'Terminaste las 30 lecciones',
+  confirmText: 'Genial',
+  confetti: true
+})]
+];
+
+const source = fn => fn.toString().replace(/^(async )?\(\) => /, '').replace(/^\{\n([\s\S]*)\n\}$/, (_, b) => b.replace(/^ {2}/gm, ''));
+$('pads').innerHTML = PADS.map(([n, k, c], i) => `<button data-i="${i}" style="--p:${c}" aria-keyshortcuts="${k}"><span>${n}</span><kbd aria-hidden="true">${k}</kbd></button>`).join('');
+$('code').textContent = source(PADS[0][3]);
+
+const fire = i => {
+  $('code').textContent = source(PADS[i][3]); $('code').scrollTop = 0;
+  PADS[i][3]();
+  startWave();
+};
+$('pads').onclick = e => { const b = e.target.closest('button'); if (b) fire(+b.dataset.i); };
+addEventListener('keydown', e => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.target.closest('input,select,dialog') || document.querySelector('dialog[open]')) return;
+  const i = PADS.findIndex(p => p[1] === e.key.toLowerCase());
+  if (i < 0) return;
+  const b = $('pads').children[i];
+  b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 130);
+  fire(i);
+});
+
+// Alerta central
+const LOOKS = [['classic', 'Clásica'], ['solid', 'Sólida'], ['cover', 'Portada'], ['glass', 'Cristal']];
+const TYPES = {
+  success: ['Éxito', '¡Buen trabajo!', 'Tocaste el botón'],
+  error: ['Error', 'Algo salió mal', 'No pudimos guardar tus cambios'],
+  warning: ['Aviso', 'Tu sesión va a cerrar', 'Guarda antes de salir'],
+  info: ['Info', 'Hay una versión nueva', 'Recarga la página para verla'],
+  question: ['Pregunta', '¿Sigues ahí?', 'Llevas un rato sin moverte']
+};
+const EXTRAS = [
+['Guardar con carga', () => DeepAlert.alert({
+  type: 'question',
+  title: '¿Enviar el pedido?',
+  text: 'Son 3 productos',
+  confirmText: 'Enviar',
+  cancelText: 'Cancelar',
+  onConfirm: async () => {
+    await wait(1800); // aquí va tu fetch()
+    return { title: 'Pedido enviado', text: 'Te avisamos cuando salga', confetti: true };
+  }
+})],
+['Varios pasos', () => DeepAlert.steps([
+  { type: 'question', title: '¿Cómo te llamas?', input: { placeholder: 'Tu nombre' },
+    validate: v => v.trim() ? '' : 'Escribe tu nombre', confirmText: 'Seguir' },
+  { type: 'info', title: '¿En qué ciudad vives?', input: { placeholder: 'Tu ciudad' }, confirmText: 'Seguir' },
+  { type: 'success', title: 'Todo listo', text: 'Tu cuenta está completa', confetti: true }
+])],
+['Tres opciones', async () => {
+  const { reason } = await DeepAlert.alert({
+    type: 'warning',
+    title: '¿Guardar los cambios?',
+    confirmText: 'Guardar',
+    denyText: 'No guardar',
+    cancelText: 'Cancelar'
+  });
+  if (reason === 'confirm') DeepAlert.success('Guardado');
+  if (reason === 'deny') DeepAlert.info('Cambios descartados');
+}],
+['Se cierra sola', () => DeepAlert.alert({
+  type: 'success',
+  title: 'Sesión iniciada',
+  text: 'Esta ventana se cierra en 4 segundos',
+  timer: 4000
+})]
+];
+let look = 'classic', type = 'success';
+const chips = (id, list, on, pick) => {
+  $(id).innerHTML = list.map(([k, n]) => `<button type="button" data-k="${k}"${on === null ? '' : ` aria-pressed="${k === on}"`}>${n}</button>`).join('');
+  $(id).onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (on !== null) for (const x of $(id).children) x.setAttribute('aria-pressed', x === b);
+    pick(b.dataset.k);
+  };
+};
+const current = () => ({ type, title: TYPES[type][1], text: TYPES[type][2], look });
+const preview = () => {
+  $('acode').textContent = `DeepAlert.alert({\n  type: '${type}',\n  title: '${TYPES[type][1]}',\n  text: '${TYPES[type][2]}',\n  look: '${look}'\n});`;
+  DeepAlert.alert({ ...current(), mount: $('stage') }).then(preview);
+};
+chips('looks', LOOKS, look, k => { look = k; DeepAlert.config({ look }); preview(); });
+chips('types', Object.entries(TYPES).map(([k, v]) => [k, v[0]]), type, k => { type = k; DeepAlert.play(k); preview(); });
+chips('extras', EXTRAS.map((x, i) => [i, x[0]]), null, i => { $('acode').textContent = source(EXTRAS[i][1]); EXTRAS[i][1](); });
+$('open').onclick = () => { preview(); DeepAlert.alert(current()); };
+preview();
+
+// Ajustes
+const knobs = () => { DeepAlert.config({ sound: $('k-sound').value || false, anim: $('k-anim').value, position: $('k-pos').value, volume: $('k-vol').value / 100 }); mine(); };
+for (const id of ['k-sound', 'k-anim', 'k-pos', 'k-vol']) $(id).addEventListener('change', e => {
+  knobs();
+  if (!e.isTrusted) return;
+  if (id === 'k-sound' || id === 'k-vol') { DeepAlert.play('success'); startWave(); }
+  else DeepAlert.info(id === 'k-anim' ? 'Así entra' : 'Aquí aparezco', { duration: 2500 });
+});
+
+// Creador
+const opts = () => { const o = { type: $('f-type').value, title: $('f-title').value || 'Sin título' }; if ($('f-text').value) o.text = $('f-text').value; if ($('f-kind').value !== 'island') o.anim = $('k-anim').value; o.sound = $('k-sound').value || false; return o; };
+const q = v => typeof v === 'string' ? "'" + v.replace(/[\\']/g, '\\$&') + "'" : v;
+function mine() { $('mine').textContent = `DeepAlert.${$('f-kind').value}({\n${Object.entries(opts()).map(([k, v]) => `  ${k}: ${q(v)}`).join(',\n')}\n});`; }
+$('form').addEventListener('input', mine); $('form').addEventListener('change', mine);
+$('form').onsubmit = e => { e.preventDefault(); DeepAlert[$('f-kind').value](opts()); startWave(); };
+knobs();
+
+const copy = async (get, msg) => { try { await navigator.clipboard.writeText(await get()); DeepAlert.success(msg); } catch { DeepAlert.error('No se pudo copiar', { text: 'Selecciona el texto y cópialo a mano' }); } };
+$('copy-pm').onclick = () => copy(() => $('pmcode').textContent, 'Copiado');
+$('copy-fw').onclick = () => copy(() => $('fwcode').textContent, 'Ejemplo copiado');
+$('copy-mine').onclick = () => copy(() => $('mine').textContent, 'Código copiado');
+let lib = ''; fetch('deep-alert.js').then(r => r.text()).then(t => lib = t).catch(() => {});
+$('copy-lib').onclick = () => lib ? copy(() => lib, 'Librería copiada') : DeepAlert.error('Aún no carga el archivo', { text: 'Intenta de nuevo en un momento' });
+
+// Guía de uso
+const PM = { npm: 'npm install deep-alert', pnpm: 'pnpm add deep-alert', yarn: 'yarn add deep-alert', bun: 'bun add deep-alert', CDN: '<script src="https://cdn.jsdelivr.net/npm/deep-alert"><\/script>' };
+const setPm = k => { $('pmcode').textContent = PM[k]; };
+chips('pm', Object.keys(PM).map(k => [k, k]), 'npm', setPm); setPm('npm');
+
+const BODY = `const { ok } = await DeepAlert.alert({
+  type: 'warning',
+  title: '¿Borrar el registro?',
+  confirmText: 'Borrar',
+  cancelText: 'Cancelar'
+});
+if (ok) DeepAlert.success('Registro borrado');`;
+const pad = (t, n) => t.replace(/^/gm, ' '.repeat(n));
+const react = n => `import DeepAlert from 'deep-alert';
+
+export default function ${n}() {
+  async function borrar() {
+${pad(BODY, 4)}
+  }
+
+  return <button onClick={borrar}>Borrar</button>;
+}`;
+const FW = {
+  html: ['HTML', 'index.html', `<button id="borrar">Borrar</button>
+
+<script src="https://cdn.jsdelivr.net/npm/deep-alert"><\/script>
+<script>
+  document.getElementById('borrar').onclick = async () => {
+${pad(BODY, 4)}
+  };
+<\/script>`, 'También sirve en Laravel, Django, WordPress o Rails: agrega la etiqueta script en tu plantilla.'],
+  react: ['React', 'App.tsx', react('App'), 'Llámala desde un evento o dentro de useEffect, no mientras se dibuja el componente.'],
+  next: ['Next.js', 'app/borrar.tsx', `'use client';\n\n` + react('Borrar'), "Necesita 'use client' porque responde a un clic. Importarla en el servidor no da error."],
+  vue: ['Vue', 'App.vue', `<script setup lang="ts">
+import DeepAlert from 'deep-alert';
+
+async function borrar() {
+${pad(BODY, 2)}
+}
+<\/script>
+
+<template>
+  <button @click="borrar">Borrar</button>
+</template>`, 'En Nuxt se usa igual, dentro de cualquier componente.'],
+  angular: ['Angular', 'src/app/app.ts', `import { Component } from '@angular/core';
+import DeepAlert from 'deep-alert';
+
+@Component({
+  selector: 'app-root',
+  template: \`<button (click)="borrar()">Borrar</button>\`
+})
+export class App {
+  async borrar() {
+${pad(BODY, 4)}
+  }
+}`, 'No hay módulo que registrar. Si usas señales, actualízalas después del await.'],
+  svelte: ['Svelte', 'App.svelte', `<script lang="ts">
+  import DeepAlert from 'deep-alert';
+
+  async function borrar() {
+${pad(BODY, 4)}
+  }
+<\/script>
+
+<button onclick={borrar}>Borrar</button>`, 'Funciona igual en SvelteKit.']
+};
+const setFw = k => { $('fwfile').textContent = FW[k][1]; $('fwcode').textContent = FW[k][2]; $('fwnote').textContent = FW[k][3]; };
+chips('fw', Object.entries(FW).map(([k, v]) => [k, v[0]]), 'react', setFw); setFw('react');
+$('try-fw').onclick = async () => {
+  const { ok } = await DeepAlert.alert({ type: 'warning', title: '¿Borrar el registro?', confirmText: 'Borrar', cancelText: 'Cancelar' });
+  if (ok) DeepAlert.success('Registro borrado');
+};
+
+const INPUTS = [
+['Correo', () => DeepAlert.alert({
+  type: 'question',
+  title: '¿Cuál es tu correo?',
+  input: { type: 'email', placeholder: 'nombre@empresa.com' },
+  validate: v => /^\S+@\S+\.\S+$/.test(v) ? '' : 'Revisa el correo',
+  cancelText: 'Cancelar'
+})],
+['Número', () => DeepAlert.alert({
+  type: 'question',
+  title: '¿Cuántas piezas?',
+  input: { type: 'number', min: '1', value: '1' },
+  validate: v => Number(v) > 0 ? '' : 'Debe ser mayor que cero'
+})],
+['Fecha', () => DeepAlert.alert({
+  type: 'question',
+  title: '¿Qué día te esperamos?',
+  input: { type: 'date' },
+  validate: v => v ? '' : 'Elige una fecha'
+})],
+['Hora', () => DeepAlert.alert({
+  type: 'question',
+  title: '¿A qué hora entras?',
+  input: { type: 'time', value: '08:00' }
+})],
+['Teléfono', () => DeepAlert.alert({
+  type: 'question',
+  title: '¿A qué número te llamamos?',
+  input: { type: 'tel', placeholder: '10 dígitos' },
+  validate: v => v.replace(/\D/g, '').length === 10 ? '' : 'Deben ser 10 dígitos'
+})]
+];
+$('incode').textContent = source(INPUTS[0][1]);
+chips('inputs', INPUTS.map((x, i) => [i, x[0]]), null, async i => {
+  $('incode').textContent = source(INPUTS[i][1]);
+  const { ok, value } = await INPUTS[i][1]();
+  if (ok) DeepAlert.success('Recibido', { text: value });
+});
+
+// Osciloscopio: dibuja el audio real mientras suena
+const cv = $('wave'), g = cv.getContext('2d'); let until = 0, on = false;
+function draw() {
+  const w = cv.clientWidth, h = cv.clientHeight; cv.width = w * 2; cv.height = h * 2; g.scale(2, 2);
+  g.strokeStyle = '#ffc93c'; g.lineWidth = 3; g.lineJoin = 'round'; g.beginPath();
+  const a = DeepAlert.analyser, d = new Float32Array(512); if (a) a.getFloatTimeDomainData(d);
+  for (let x = 0; x <= w; x += 2) g.lineTo(x, h / 2 + Math.max(-1, Math.min(1, d[Math.floor(x / w * 511)] * 2.4)) * h * .42);
+  g.stroke();
+}
+function loop() { draw(); if (performance.now() < until) requestAnimationFrame(loop); else on = false; }
+function startWave() { until = performance.now() + 5000; if (!on && !matchMedia('(prefers-reduced-motion:reduce)').matches) { on = true; loop(); } }
+const ro = new ResizeObserver(draw); ro.observe(cv);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
