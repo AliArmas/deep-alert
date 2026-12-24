@@ -1,0 +1,19 @@
+{
+  "name": "deepui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Framework de interfaz de DeepCode que se usa con clases. Primera parte: botones animados.",
+  "license": "MIT",
+  "author": {
+    "name": "DeepCode",
+    "url": "https://deepcode.com.mx"
+  },
+  "homepage": "https://deepcode.com.mx",
+  "main": "./deepui.js",
+  "style": "./deepui.css",
+  "files": [
+    "deepui.css",
+    "deepui.js"
+  ],
+  "sideEffects": true
+}

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepUI</title>
+<meta name="claude:search" content="Galería interactiva de DeepUI, un framework de interfaz de DeepCode que se usa con clases, parecido a Tailwind. Esta primera parte trae 12 botones animados: se prueban en vivo, se combinan color, tamaño, forma y texto, y se copia el HTML. Incluye los archivos CSS y JavaScript y los eventos de cada botón. Mosaico de colores planos sobre fondo coral. UI kit, biblioteca de componentes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ff7452,#3b0f20);--ink:light-dark(#2a0b18,#ffeee6);--box:light-dark(#fff4ea,#230813);--line:light-dark(#2a0b1859,#ffeee659);--da-font:Gabarito,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Gabarito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:800;line-height:1.05;text-wrap:balance}h1{font-size:clamp(38px,6vw,52px)}h2{font-size:clamp(30px,4.4vw,40px)}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+pre,code{font:500 14px/1.6 "JetBrains Mono",ui-monospace,monospace}pre{margin:0;overflow:auto}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.by{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:26px;font-weight:700}
+.dc{display:inline-flex;align-items:center;background:#0c1420;color:#fff;border-radius:14px;padding:0 18px;min-height:48px}.dc svg{height:20px;width:157px;display:block}
+.top{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:end;justify-content:space-between;margin-bottom:26px}.top p{max-width:48ch;margin-top:10px}
+.ui{font:inherit;font-weight:700;min-height:46px;padding:0 18px;border:0;border-radius:14px;background:var(--box);color:var(--ink);cursor:pointer}
+.ui[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;list-style:none;margin:0;padding:0}
+#grid li{background:var(--f);color:var(--n);border-radius:28px;padding:16px;display:grid;grid-template-rows:minmax(132px,1fr) auto}
+.show{display:grid;place-items:center}
+.cap{display:flex;align-items:end;justify-content:space-between;gap:10px}
+.cap h3{font-size:20px;line-height:1.15}.cap p{font-size:15px;line-height:1.3;margin-top:3px}
+.cap button{flex:none;font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:0 14px;border:0;border-radius:13px;background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor;cursor:pointer}
+.cap button:hover{background:var(--n);color:var(--f)}#grid li :focus-visible{outline-color:var(--n)}
+.use{background:#ffc93c;color:#2a0b18}.use h2:not(:first-child){margin-top:48px}.lead{max-width:62ch;margin-top:12px}.use .ui{background:#2a0b18;color:#fff}.row{display:flex;flex-wrap:wrap;gap:10px}.use :focus-visible{outline-color:#2a0b18}
+#cls{margin:22px 0 0;display:grid}#cls div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 20px;padding:13px 0;border-top:2px solid #2a0b1840}#cls dt{font-weight:800}#cls dd{margin:0;display:flex;flex-wrap:wrap;gap:4px 16px}
+footer{background:#0c1420;color:#fff}footer .in{display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center;justify-content:space-between}footer svg{height:26px;width:204px;display:block}footer a{color:#fff;min-height:44px;display:inline-flex;align-items:center}
+dialog{width:min(940px,100vw - 24px);max-width:none;max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:30px;padding:clamp(16px,3vw,28px);background:var(--box);color:var(--ink)}
+dialog::backdrop{background:#120a18a6}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.hd .ui{box-shadow:inset 0 0 0 2px var(--line)}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+#prev{min-height:190px;border-radius:22px;background:#fff;display:grid;place-items:center;color:#2a0b18}
+.ctl{display:grid;gap:14px;align-content:start}
+label,.lb{display:grid;gap:5px;font-size:15px}
+input[type=text]{width:100%;min-height:46px;padding:0 12px;font:inherit;font-size:16px;color:var(--ink);background:none;border:2px solid var(--line);border-radius:13px}
+#cols{display:flex;flex-wrap:wrap;gap:8px}#cols button{width:44px;height:44px;padding:0;border:2px solid var(--line);border-radius:13px;cursor:pointer;background:var(--b)}
+#cols [aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.code{background:#2a0b18;color:#ffe3d3;border-radius:22px;padding:18px;margin:20px 0 14px}.code pre{max-height:290px}#code{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:520px){#cls div{grid-template-columns:1fr}}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{font:inherit;font-size:16px;font-weight:700;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:13px;background:none;color:inherit;cursor:pointer}.seg [aria-pressed=true]{background:var(--ink);color:var(--box)}
+@media(max-width:680px){.ed{grid-template-columns:1fr}#prev{min-height:140px}}
+@media(prefers-reduced-motion:reduce){.ui{transition:none}}
+</style>
+<link rel="stylesheet" href="deepui.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="dc" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"><path d="M50 53H86a33 33 0 0 1 0 66H50M153 52H206M153 118H206M240 52H293M240 118H293M329 50H379a17 17 0 0 1 0 34H357M329 80V118M494 53H463a33 33 0 0 0 0 66H494M629 53H665a33 33 0 0 1 0 66H629M725 53H778M725 119H778"/><ellipse cx="565" cy="85" rx="37" ry="35"/><path stroke="#00a078" d="M153 85H195M240 85H281M725 86H766"/></g></defs></svg>
+<main>
+<section class="band"><div class="in">
+  <div class="by"><a class="dc" href="https://deepcode.com.mx" aria-label="DeepCode"><svg viewBox="38 36 754 96" aria-hidden="true"><use href="#dc"/></svg></a><span>Hecho por el equipo de DeepCode</span></div>
+  <div class="top"><div><h1>DeepUI</h1><p>Botones animados que se arman con clases. Pruébalos aquí, combina color, tamaño y forma, y copia una sola línea de HTML.</p></div><button class="ui" id="snd" aria-pressed="true">Sonido encendido</button></div>
+  <ul id="grid"></ul>
+</div></section>
+<section class="band use"><div class="in">
+  <h2>Cómo se arma</h2>
+  <p class="lead">La base <code>dui-btn</code> va siempre. Lo demás es opcional: elige una clase de cada grupo.</p>
+  <dl id="cls"></dl>
+  <h2>Cómo se instala</h2>
+  <p class="lead">Guarda los dos archivos en tu proyecto y agrégalos a tu página. <code>dui-push</code>, <code>dui-shine</code> y <code>dui-arrow</code> funcionan solo con el CSS.</p>
+  <div class="code"><pre tabindex="0">&lt;link rel="stylesheet" href="deepui.css"&gt;
+&lt;script src="deepui.js" defer&gt;&lt;/script&gt;</pre></div>
+  <div class="row"><button class="ui" id="get-css">Copiar deepui.css</button><button class="ui" id="get-js">Copiar deepui.js</button></div>
+  <h2>Conéctalos con tu código</h2>
+  <p class="lead">Los botones con estado avisan con eventos. Si le pasas una promesa a <code>wait</code>, el botón espera a que termine y tiembla si falla.</p>
+  <div class="code"><pre id="ev" tabindex="0">// dui-load
+guardar.addEventListener('dui:action', e =&gt; e.detail.wait(enviarDatos()));
+
+// dui-hold y dui-twice
+borrar.addEventListener('dui:confirm', () =&gt; borrarRegistro());
+
+// dui-like
+corazon.addEventListener('dui:like', () =&gt; sumarVoto());
+
+// dui-download
+bajar.addEventListener('dui:action', () =&gt; {
+  DeepUI.progress(bajar, 40); // de 0 a 100
+});</pre></div>
+</div></section>
+</main>
+<footer class="band"><div class="in"><a href="https://deepcode.com.mx" aria-label="DeepCode"><svg viewBox="38 36 754 96" aria-hidden="true"><use href="#dc"/></svg></a><a href="https://deep-alert.deepcode.com.mx">Conoce también deep-alert</a></div></footer>
+
+<dialog id="dlg" aria-labelledby="d-name">
+  <div class="hd"><h2 id="d-name"></h2><button class="ui" id="d-x">Cerrar</button></div>
+  <div class="ed">
+    <div id="prev"></div>
+    <div class="ctl">
+      <label>Texto<input type="text" id="c-text" maxlength="28" autocomplete="off"></label>
+      <div class="lb"><span>Color</span><div id="cols"></div></div>
+      <div class="lb"><span>Tamaño</span><div class="seg" id="c-size"></div></div>
+      <div class="lb"><span>Forma</span><div class="seg" id="c-shape"></div></div>
+    </div>
+  </div>
+  <div class="code"><pre id="code" tabindex="0" aria-label="Código del botón"></pre></div>
+  <button class="ui" id="copy" aria-pressed="true">Copiar HTML</button>
+</dialog>
+
+<script src="../../docs/deep-alert.js"></script>
+<script src="deepui.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+
+const INK = '#2a0b18', CREAM = '#fff4ea', WINE = '#6d1638', SUN = '#ffc93c', MINT = '#5fd6b0', SKY = '#7db4ff', PINK = '#f3b6d8', RED = '#c22f57', CORAL = '#ff7452';
+// nombre, efecto, descripción, texto, fondo de la muestra, color, atributos
+const ITEMS = [
+['Tecla', 'push', 'Se hunde al presionar', 'Empezar', WINE, 'sun'],
+['Gelatina', 'jelly', 'Rebota con cada clic', 'Tócame', SUN, 'crimson'],
+['Tinta', 'ink', 'Se llena desde el cursor', 'Ver planes', CREAM, 'wine'],
+['Imán', 'magnet', 'Se acerca a tu cursor', 'Contáctanos', MINT, 'wine'],
+['Flecha', 'arrow', 'La flecha sale y vuelve a entrar', 'Continuar', SKY, 'wine'],
+['Brillo', 'shine', 'Un destello lo recorre solo', 'Obtener oferta', RED, 'sun'],
+['Con carga', 'load', 'Se encoge, espera y confirma', 'Guardar', PINK, 'wine', ' data-done="Guardado"'],
+['Mantener', 'hold', 'Evita borrar por accidente', 'Mantén para borrar', INK, 'crimson', ' data-done="Borrado"'],
+['Dos toques', 'twice', 'Pregunta en el mismo botón', 'Eliminar', CREAM, 'crimson', ' data-ask="¿Seguro?" data-done="Eliminado"'],
+['Copiar', 'copy', 'Copia y te avisa que ya quedó', 'Copiar enlace', SUN, 'wine', ' data-copy="https://deep-alert.deepcode.com.mx"'],
+['Me gusta', 'like', 'Late, explota y cuenta', 'Me gusta', WINE, 'pink', ' data-count="24"'],
+['Descargar', 'download', 'El avance llena el botón', 'Descargar', MINT, 'wine', ' data-done="Listo"']
+].map(([name, k, desc, text, f, c, attr = '']) => ({ name, k, desc, text, f, c, attr }));
+const COLORS = { wine: ['Vino', INK], crimson: ['Carmín', RED], coral: ['Coral', CORAL], sun: ['Amarillo', SUN], mint: ['Menta', MINT], sky: ['Azul', SKY], pink: ['Rosa', PINK], green: ['Verde DeepCode', '#007a5c'] };
+const SIZES = { sm: 'Chico', '': 'Normal', lg: 'Grande' }, SHAPES = { square: 'Recta', '': 'Suave', pill: 'Píldora' };
+
+const esc = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const markup = (it, s) => `<button type="button" class="${['btn', s.c, s.size, s.shape, it.k].filter(Boolean).map(c => 'dui-' + c).join(' ')}"${it.attr}>${esc(s.text.trim() || it.text)}</button>`;
+const dark = f => [WINE, INK, RED].includes(f);
+
+$('grid').innerHTML = ITEMS.map((it, i) => `<li style="--f:${it.f};--n:${dark(it.f) ? '#fff' : INK}"><div class="show">${markup(it, it)}</div><div class="cap"><div><h3>${it.name}</h3><p>${it.desc}</p></div><button type="button" data-i="${i}" aria-label="Código de ${it.name}">Código</button></div></li>`).join('');
+const names = a => a.map(k => `<code>dui-${k}</code>`).join('');
+$('cls').innerHTML = [['Color', Object.keys(COLORS)], ['Tamaño', ['sm', 'lg']], ['Forma', ['square', 'pill']], ['Efecto', ITEMS.map(i => i.k)]].map(([t, a]) => `<div><dt>${t}</dt><dd>${names(a)}</dd></div>`).join('');
+
+// Demostración: aquí irían las acciones reales
+document.addEventListener('dui:action', e => {
+  const btn = e.target;
+  if (btn.matches('.dui-load')) e.detail.wait(new Promise(r => setTimeout(r, 1700)));
+  else {
+    let n = 0;
+    const t = setInterval(() => { DeepUI.progress(btn, n += 4); if (n >= 100) clearInterval(t); }, 80);
+  }
+});
+
+// Sonido, con deep-alert
+let snd = true;
+const play = t => { if (snd) DeepAlert.play(t); };
+$('snd').onclick = () => { snd = !snd; $('snd').setAttribute('aria-pressed', snd); $('snd').textContent = snd ? 'Sonido encendido' : 'Sonido apagado'; play('tick'); };
+document.addEventListener('click', e => { if (e.target.closest('.dui-btn:not(.dui-hold)')) play('tick'); });
+document.addEventListener('dui:confirm', () => play('success'));
+
+// Editor
+let st = null;
+$('cols').innerHTML = Object.entries(COLORS).map(([k, [n, c]]) => `<button type="button" data-v="${k}" style="--b:${c}" aria-label="${n}" title="dui-${k}"></button>`).join('');
+const seg = o => Object.entries(o).map(([k, n]) => `<button type="button" data-v="${k}">${n}</button>`).join('');
+$('c-size').innerHTML = seg(SIZES); $('c-shape').innerHTML = seg(SHAPES);
+const PICK = { cols: 'c', 'c-size': 'size', 'c-shape': 'shape' };
+const render = () => {
+  const html = markup(ITEMS[st.i], st);
+  $('prev').innerHTML = html; $('code').textContent = html;
+  for (const id in PICK) for (const x of $(id).children) x.setAttribute('aria-pressed', x.dataset.v === st[PICK[id]]);
+};
+const open = s => {
+  st = s; $('d-name').textContent = ITEMS[st.i].name; $('c-text').value = st.text;
+  render(); if (!$('dlg').open) $('dlg').showModal(); $('dlg').scrollTop = 0;
+};
+$('grid').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { const i = +b.dataset.i; open({ i, text: ITEMS[i].text, c: ITEMS[i].c, size: '', shape: '' }); } });
+$('c-text').oninput = e => { st.text = e.target.value; render(); };
+for (const id in PICK) $(id).onclick = e => { const b = e.target.closest('button'); if (b) { st[PICK[id]] = b.dataset.v; render(); } };
+$('d-x').onclick = () => $('dlg').close();
+$('dlg').onclick = e => { if (e.target === $('dlg')) $('dlg').close(); };
+$('dlg').onclose = () => { st = null; $('prev').innerHTML = ''; };
+const files = {};
+for (const [id, f] of [['get-css', 'deepui.css'], ['get-js', 'deepui.js']]) {
+  fetch(f).then(r => r.text()).then(t => { files[f] = t; }).catch(() => {});
+  $(id).onclick = async () => {
+    try { if (!files[f]) throw 0; await navigator.clipboard.writeText(files[f]); DeepAlert.success(f + ' copiado'); }
+    catch { DeepAlert.error('No se pudo copiar', { text: 'Intenta de nuevo en un momento' }); }
+  };
+}
+let back;
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('code').textContent); $('copy').textContent = 'HTML copiado'; play('success'); }
+  catch { getSelection().selectAllChildren($('code')); $('copy').textContent = 'No se pudo copiar: ya está seleccionado, usa Ctrl+C'; }
+  clearTimeout(back); back = setTimeout(() => { $('copy').textContent = 'Copiar HTML'; }, 2500);
+};
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({ st }));
+const start = d => { if (d?.st && ITEMS[d.st.i]) open(d.st); };
+if (hot?.ready) hot.ready(start); else start(hot?.data);
+}
+</script>
+</body>
+</html>
