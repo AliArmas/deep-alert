@@ -4,6 +4,8 @@
 
 Alertas y notificaciones animadas, con sonido y sin dependencias. Unos 9 KB con gzip.
 
+**Demo:** prueba todas las funcionalidades en [deep-alert.deepcode.com.mx](https://deep-alert.deepcode.com.mx).
+
 ## Instalar
 
 ```bash
@@ -173,6 +175,8 @@ DeepAlert.confetti({ count: 200, colors: ['#6fe3c8', '#00a092', '#ffffff'] });
 DeepAlert.play('success');
 ```
 
+Escucha los cuatro sonidos y cambia la animación y la posición en la [demo](https://deep-alert.deepcode.com.mx/#sonidos).
+
 ## Configurar
 
 ```js
@@ -198,6 +202,8 @@ DeepAlert.config({
   --da-font: 'Tu fuente', sans-serif;
 }
 ```
+
+Mira cómo se ven los colores y estilos en la [demo](https://deep-alert.deepcode.com.mx/#colores).
 
 El modo oscuro sigue el `color-scheme` de tu página. El navegador solo permite sonido después de que la persona toca o hace clic en la página.
 
